@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайный Санта</title>
+<meta name="claude:search" content="Страница жеребьёвки Тайного Санты. Выберите своё имя, введите личный код из WhatsApp и узнайте, кому дарите подарок. Secret Santa, новогодний обмен подарками.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8eef5;--ink:#14263f;--card:#fff;--red:#c22f3d;--line:#b9c7d8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c30;--ink:#eef3fa;--card:#192b47;--red:#e0505c;--line:#34496b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c30;--ink:#eef3fa;--card:#192b47;--red:#e0505c;--line:#34496b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:24px 16px}
+h1{font:600 28px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 8px}
+select,input,button{font:inherit;color:inherit;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px;margin-top:10px}
+input{text-transform:uppercase;letter-spacing:.15em}
+button{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.tag{background:var(--card);border:2px dashed var(--red);border-radius:48px 48px 14px 14px;text-align:center;padding:20px;margin-top:20px;overflow-wrap:anywhere}
+.tag::before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--line);margin:0 auto 16px}
+.tag strong{display:block;font:600 30px/1.3 Unbounded,system-ui,sans-serif;color:var(--red);margin:12px 0}
+.err{color:var(--red);font-weight:700;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+<h1>Тайный Санта</h1>
+<p>Выберите своё имя и введите личный код, который вам прислал организатор.</p>
+<select id="who"></select>
+<input id="code" placeholder="КОД" maxlength="8" autocomplete="off" autocapitalize="characters">
+<button id="go">Узнать, кому я дарю</button>
+<p class="err" id="err" role="alert"></p>
+<div id="out"></div>
+</main>
+<script>
+const D=[{"n":"Мама","s":"9d1b76179000bfb95f760b14d9a0b4ca","c":"c9c1014f9cc6d5ed4426ee9612500e407cb1b9efda3c318350344f897172616a","k":"6636eec4d9e6f142debe1247affc525e94d91bc041e54762fd428b8a4e3b8aa4"},{"n":"Папа","s":"38146b2404c9e48caef5850bc81c6731","c":"6219d81abd59970902fab818bdc909b6383ff2f57390637608c414bfcb769714","k":"ac44d69a4c6ff5e134dc40b4148847d3b265603a6a2178400034715bfea8a5c7"},{"n":"Еркебулан","s":"4cd34b90461636dfbb98d583ba0a4714","c":"8fb9edbc986020cd9aa38e9f3706857dce1d0afc9ae32f4f807aadee23cf361a","k":"4504fd443414d7f26e5bd0e89ccb25876c86aeac17e6429909c7aeaa79c48ab3"},{"n":"Сымбат","s":"a758e30ba7dfc371a6983225ab8b56a9","c":"79ff11bc08f6eb0c5f8ba9fa3dbd8249bc44477f1b1da3693cd93c0fedd0a98e","k":"d335ef0a079c7e83bac39d15f9cb13d8dd3cc4378de38dc54a22744002d9cebb"},{"n":"Айка","s":"ade2502a41f850c3bab571278c673cae","c":"f5e2cba204e9663542208256d96f4032f86e2b5781679583cc2eef04e574b1ba","k":"8d91c055c6e55412343e6054a7ccaca452ef8e874b152967ecb8fb1e4bf8968e"},{"n":"Жомарт","s":"44a7e3e8d5837059910beb465987d62b","c":"e4fa3d96b3b0ff02311beb842100e8213c161b01868cbb0c6d2839fc9684c53b","k":"91388b42bf0bc7b73d423ae16aa56d0339d9ac7657a07c3f2d3a922599874f5b"},{"n":"Топик","s":"090d5b61b57f9435ea7a0dffd01c4085","c":"075661e68d96a75a33007300a20399816c7762523451f290993338728c04df0d","k":"9016713a53467eb142ec0c35855994c3807e0b0a3eafecd93bc3cfbe0c4b59fb"},{"n":"Серікбол","s":"564594e05da9950825a4458007d3b26e","c":"6ed7316470fde2e8dca4cbd4982da9f36c3b0f73a971d62cc5fae7c4de413ea7","k":"e3af8b9a8535a574706eb14b39c9bc9c87b948f954c53523014906a31d073b25"},{"n":"Ерболат","s":"4fb919786227c7374fcf0f77c1814bb0","c":"8cc3aee710678ad61370784ba35e7574cea226a4e38cc8d39802e70042fbd72a","k":"6a6a39a0c39101cbb2d10f0a57343f2f03c606ae64b7563d21bc0b23dff2bf57"},{"n":"Кырмызы","s":"cb4399bec025fb8400e5a5223c57cbac","c":"8ef6b247abe9cc3bc0142f779bf7b215fce6c7611061316e5673fa80b431cbd3","k":"ae7cbf8d0e49d9e15a7753aca33be41ac3220c50c4954f8d11e19b461b3c80c7"},{"n":"Ая","s":"3af0c02cf9357466b68c4220e560cb40","c":"b765aa345203d075556a2d5fc8b80d1a87eef3f0833544149ac0040c4cf30ef4","k":"1d4bb9e06f29b34b53f61e71e45f89749c56fede82d2cc78b2f8f35a23975fa2"},{"n":"Ерқанат","s":"1d7a6fa8cd410965a4c7b38741528760","c":"27c69ae968ab19f6e832efc30668cb9a159174598772dbaf09e1950e75ccebc6","k":"c95a6d0b7323205a11662bf1875b9df5c180f4fa1f3f65d313d272da8234e068"},{"n":"Айгөлек","s":"0d519a5eb0a388bc8f4dae8f0ee3b250","c":"73ce60a03fc211b16eaae5a93cbf245505fa156a4628e46034a5159e279a0eeb","k":"cfb1419d50d06dc696536fdef5af257aaa4c0a170fb45e329078fda93daf725f"},{"n":"Кука","s":"d706230dff1bde0d6a9ae2ad6a3220ab","c":"935e6d4af48ef9c30645421ddc7072f0b830c62719f8b4b51be24b29204713db","k":"f5b01a2fc3e314754d9acd48acf2633c2bd4aa1b776b4cecbe08d1747740d4c0"},{"n":"Ботик","s":"cf9dde01813ee8c3ef6879f3a3965b46","c":"c6bce66e4bb9aa3ddccf5b17d89e7144244cb377c17b2a7045de2a36cbb8e8f4","k":"0d5ef5f3759c9f090b034fc5c583c3964a41157488c8a7749c25eb17c03ced9a"}];
+const who=document.getElementById('who');
+D.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.n;who.appendChild(o)});
+const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const tohex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+document.getElementById('go').onclick=async()=>{
+  const err=document.getElementById('err'),out=document.getElementById('out');
+  err.textContent='';out.textContent='';
+  const p=D[who.value],code=document.getElementById('code').value.trim().toUpperCase();
+  try{
+    const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);
+    const dk=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex(p.s),iterations:150000},key,512));
+    const chk=tohex(await crypto.subtle.digest('SHA-256',dk.slice(32)));
+    if(chk!==p.k){err.textContent='Неверный код для этого имени.';return}
+    const ct=hex(p.c),pt=ct.map((x,i)=>x^dk[i]);
+    const name=new TextDecoder().decode(pt.slice(1,1+pt[0]));
+    const tag=document.createElement('div');tag.className='tag';
+    const a=document.createElement('p'),s=document.createElement('strong'),c=document.createElement('p');
+    a.textContent=p.n+', вы дарите подарок:';s.textContent=name;c.textContent='Никому не говорите!';
+    tag.append(a,s,c);out.appendChild(tag);
+  }catch(e){err.textContent='Не получилось. Попробуйте ещё раз.'}
+};
+</script>
+</body>
+</html>
